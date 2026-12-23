@@ -1,0 +1,6 @@
+# 保留原始评测脚本和冻结实验文件的逐字节校验值。
+* -text
+*.html -diff
+*.pdf -diff
+*.png -diff
+*.webp -diff

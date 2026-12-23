@@ -1,0 +1,6 @@
+Original
+SeasonalNaive validation nMAE = 2.4727%
+solution validation nMAE = 1.8383%
+V2
+SeasonalNaive validation nMAE = 2.4727%
+solution validation nMAE = 1.2357%
