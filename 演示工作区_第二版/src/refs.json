@@ -1,0 +1,101 @@
+{
+  "roll": {
+    "author": "Tashman, L. J.",
+    "title": "Out-of-Sample Tests of Forecasting Accuracy: An Analysis and Review",
+    "year": "International Journal of Forecasting 16, no. 4 (2000), 437–450.",
+    "url": "https://doi.org/10.1016/S0169-2070(00)00065-0",
+    "pages": [
+      3,
+      4,
+      5,
+      12,
+      28
+    ]
+  },
+  "tree": {
+    "author": "Geurts, P., D. Ernst, and L. Wehenkel",
+    "title": "Extremely Randomized Trees",
+    "year": "Machine Learning 63 (2006), 3–42.",
+    "url": "https://doi.org/10.1007/s10994-006-6226-1",
+    "pages": [
+      7,
+      8,
+      9
+    ]
+  },
+  "order": {
+    "author": "Pohle, J., R. Langrock, F. van Beest, and N. M. Schmidt",
+    "title": "Selecting the Number of States in Hidden Markov Models: Pitfalls, Practical Challenges and Pragmatic Solutions",
+    "year": "arXiv 1701.08673 (2017).",
+    "url": "https://arxiv.org/abs/1701.08673",
+    "pages": [
+      14
+    ]
+  },
+  "hmm": {
+    "author": "Rabiner, L. R.",
+    "title": "A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition",
+    "year": "Proceedings of the IEEE 77, no. 2 (1989), 257–286.",
+    "url": "https://doi.org/10.1109/5.18626",
+    "pages": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      22,
+      23
+    ]
+  },
+  "bound": {
+    "author": "Hansen, J. W.",
+    "title": "Stochastic Daily Solar Irradiance for Biological Modeling Applications",
+    "year": "Agricultural and Forest Meteorology 94, no. 1 (1999), 53–63.",
+    "url": "https://doi.org/10.1016/S0168-1923(99)00003-9",
+    "pages": [
+      18,
+      19
+    ]
+  },
+  "cal": {
+    "author": "Schulz, B., M. El Ayari, S. Lerch, and S. Baran",
+    "title": "Post-Processing Numerical Weather Prediction Ensembles for Probabilistic Solar Irradiance Forecasting",
+    "year": "Solar Energy 220 (2021), 1016–1031.",
+    "url": "https://doi.org/10.1016/j.solener.2021.03.023",
+    "pages": [
+      13,
+      23,
+      24
+    ]
+  },
+  "pv": {
+    "author": "Dobos, A. P.",
+    "title": "PVWatts Version 5 Manual",
+    "year": "National Renewable Energy Laboratory, NREL/TP-6A20-62641 (2014).",
+    "url": "https://doi.org/10.2172/1158421",
+    "pages": [
+      25
+    ]
+  },
+  "sim": {
+    "author": "Ngoko, B. O., H. Sugihara, and T. Funaki",
+    "title": "Synthetic Generation of High Temporal Resolution Solar Radiation Data Using Markov Models",
+    "year": "Solar Energy 103 (2014), 160–170.",
+    "url": "https://doi.org/10.1016/j.solener.2014.02.026",
+    "pages": [
+      35
+    ]
+  },
+  "wan": {
+    "author": "明月·万象",
+    "title": "Wanxiang · energy-expert，路线 B",
+    "year": "小组仓库版本 065315cc5542。",
+    "url": "https://github.com/LINRUILIU/Wanxiang/tree/065315cc5542dcdc6963332a47c5f21e691dbae8/packages/energy-expert",
+    "pages": [
+      1,
+      3,
+      4,
+      7
+    ]
+  }
+}

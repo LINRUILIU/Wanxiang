@@ -1,0 +1,335 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=windows]{ctex}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,xcolor,colortbl}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setmonofont{Latin Modern Mono}[Scale=0.96,Ligatures=NoCommon]
+\setCJKfamilyfont{zhhei}[BoldFont=SimHei]{SimHei}
+\hyphenation{ExtraTrees DirectRidge AutoRidge StatsForecast SeasonalNaive}
+\setmathfont{texgyretermes-math.otf}
+\usepackage[left=24.5mm,right=24.5mm,top=21.8mm,bottom=22.5mm,footskip=29pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=source,linkcolor=black,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\usepackage[bottom]{footmisc}
+\definecolor{source}{HTML}{183E58}
+\definecolor{rulegray}{HTML}{ACBDC6}
+\definecolor{headgray}{HTML}{EAF0F2}
+\hypersetup{pdftitle={历史观测在次日光伏功率预测中的作用},pdfauthor={刘睿霖},pdfsubject={随机过程课程期末实验报告}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.9pt}
+\setlength{\emergencystretch}{1.9em}
+\setlength{\skip\footins}{10pt}
+\setlength{\footnotesep}{11pt}
+\let\oldfootnotesize\footnotesize
+\renewcommand{\footnotesize}{\oldfootnotesize\fontsize{9.5bp}{12.2bp}\selectfont}
+\newcommand{\bodyfont}{\fontsize{12bp}{19.0bp}\selectfont}
+\newcommand{\shortfont}{\fontsize{10.5bp}{15.3bp}\selectfont}
+\newcommand{\eqsep}{\abovedisplayskip=4pt \belowdisplayskip=4pt \abovedisplayshortskip=2pt \belowdisplayshortskip=4pt}
+\newcommand{\leader}[1]{\par\addvspace{8pt}\noindent{\heiti\bfseries\fontsize{16bp}{24bp}\selectfont #1\par}\nobreak\vskip 3pt}
+\newcommand{\sublead}[1]{\par\addvspace{7pt}\noindent{\heiti\bfseries\fontsize{13bp}{19bp}\selectfont #1\par}\nobreak\vskip 1pt}
+\newcommand{\capline}[1]{{\centering\shortfont #1\par}}
+\newcommand{\noteline}[1]{\par{\shortfont\noindent #1\par}}
+\newcommand{\bibentry}[1]{{\fontsize{10.5bp}{13.7bp}\selectfont\parindent=0pt\hangindent=17pt\hangafter=1 #1\par}}
+\begin{document}
+\bodyfont\eqsep
+{\centering\fontsize{11bp}{17bp}\selectfont 随机过程课程期末实验报告\par}
+{\centering\heiti\bfseries\fontsize{18bp}{27bp}\selectfont 历史观测在次日光伏功率预测中的作用\par}
+{\centering 刘睿霖　　学号 2453712\par}\vskip 5pt
+{\noindent\fontsize{11.5bp}{17.9bp}\selectfont \textbf{摘　要}　本文考察历史观测对次日光伏功率预测的贡献。在 PVOD 单站测试中，两日加权预测的平均绝对误差比沿用昨日功率低 6.00\%。预计辐照变化较小时，昨日曲线的平均绝对误差最低，变化较大时则以极端随机树最低。三站模拟实验中，三态隐马尔可夫模型从七日历史估计天气先验，再结合预报均值与短时波动更新状态概率，分状态校正辐照度。675 个公开站日的归一化平均绝对误差由课程基线的 3.1603\% 降至 2.1981\%。分别移除预报波动特征和历史先验，误差上升 0.6180 和 0.1001 个百分点。\par}
+{\noindent\fontsize{11bp}{17bp}\selectfont \textbf{关键词}　光伏功率预测　日周期　条件分布　隐马尔可夫模型　状态滤波\par}
+\pdfbookmark[0]{第一题　日周期之外，昨日功率仍有预测价值}{s1}
+\leader{第一题　日周期之外，昨日功率仍有预测价值}
+以 2019 年 5 月 13 日 17:30 为起报时刻。此时已经知道 PVOD 电站过去的功率，任务是一次给出未来 24 小时的 96 个预测值。每 15 分钟采样一次，向前回溯 96 步便是昨日同一时刻。依次取出这些值，就得到图 1 中的橙色虚线。\par
+\par\medskip{\centering\noindent\includegraphics[width=140mm]{q1_window.png}\par}\nobreak
+\capline{图 1　5 月 13 日 17:45 起的测试窗口。虚线沿用昨日同刻功率，竖线标出次日 05:45。}
+这条虚线准确勾勒出功率开始上升和回到零点的时段，却在中间数小时持续高估。到 05:45，昨日同刻的功率为 4.3594，当日实测仅为 1.6805。两条曲线的起落大致同步，峰值和下降速度却相差很大。\par
+把第 $d$ 天第 $j$ 个时刻的功率写成 $P_{d,j}=m_j+U_{d,j}$。其中 $m_j$ 是训练期在该时刻的平均功率，$U_{d,j}$ 是当天相对于这条平均曲线的偏差。沿用昨日功率时，预测误差中共同的日周期项恰好消去。\par
+{\eqsep\[P_{d-1,j}-P_{d,j}=U_{d-1,j}-U_{d,j}.\]}
+相隔一天的功率在训练段内的样本相关系数为 0.9204。逐点减去平均日曲线后，相关系数仍有 0.7254。\textbf{昨日偏离通常水平的那一部分，也有延续到今天的倾向。} 这种相关性使昨日同刻功率比一条固定的平均曲线多提供了一条预测线索。\par
+\clearpage
+% 2
+\bodyfont\eqsep
+\pdfbookmark[1]{1.1　两日加权可以减轻单日偏差}{s2}
+\sublead{1.1　两日加权可以减轻单日偏差}
+把图 1 标出的 05:45 放回连续三个早晨。5 月 12 日这一时刻的功率只有 0.3832，13 日升至 4.3594，14 日回落到 1.6805。沿用昨日曲线的 SeasonalNaive 把 13 日的高值全部带到了 14 日。蓝线 AutoRidge 则保留了前两天各自的一部分信息。\par
+这种加权来自对变化量的回归。记相邻两点的功率增量为 $\Delta P_t=P_t-P_{t-1}$，再把今天的增量减去昨天同一时刻的增量，得到 $Z_t=\Delta P_t-\Delta P_{t-96}$。训练选出的模型用昨天的 $Z$ 预测今天的 $Z$，测试前重新拟合得到的系数为 $-$0.486296。\par
+系数为负，意味着昨天比前天多出的那部分增量，预测时会回调约一半。把各时刻的增量累加起来，便得到功率。测试中，起报前一刻和前两日同刻的功率恰好都为零，因而这一步可直接写成两条曲线的加权和。\par
+{\eqsep\[\widehat P_{t+h}\simeq 0.513704\,P_{t+h-96}+0.486296\,P_{t+h-192},\qquad h=1,\ldots,96.\]}
+代入这两天 05:45 的数值，预测为 2.4258，较昨日曲线更接近实测的 1.6805。按未舍入权重重算全部 3,072 个测试点，与程序输出的最大绝对差为 4.0 $\times$ 10⁻¹⁵。\par
+\pdfbookmark[1]{1.2　两日加权的收益随预测窗口而变}{s3}
+\sublead{1.2　两日加权的收益随预测窗口而变}
+依照明月·万象项目路线 B 复现 Agentic Workflow。\footnote{明月·万象，\href{https://github.com/LINRUILIU/Wanxiang/tree/065315cc5542dcdc6963332a47c5f21e691dbae8/packages/energy-expert}{Wanxiang 项目 energy-expert}，路线 B，版本 065315cc5542。} 对 station00.csv 去重，取最后一次时间缺口之后的 15,802 条连续记录，依次划分为训练 9,481 点、验证 3,160 点和测试 3,161 点。两种方法在起报时都只能使用已经观测到的功率。\par
+先在训练段内用 91 个滚动窗口选择岭回归配置，再按验证段平均绝对误差（MAE）排序。保留两种方法，用训练和验证数据重新拟合。测试时固定系数，每过一天更新已知历史。验证与测试各有 32 个完整窗口，每窗 96 点。\footnote{L. J. Tashman, “\href{https://doi.org/10.1016/S0169-2070(00)00065-0}{Out-of-Sample Tests of Forecasting Accuracy},” 2000, 437–450.}\par
+\par\smallskip\capline{表 1　路线 B 的验证排名与样本外误差（功率原始尺度）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.243}
+\begin{tabular}{>{\raggedright\arraybackslash}m{17.47mm}>{\raggedright\arraybackslash}m{31.54mm}>{\raggedleft\arraybackslash}m{22.5mm}>{\raggedleft\arraybackslash}m{25.51mm}>{\raggedleft\arraybackslash}m{22.5mm}>{\raggedleft\arraybackslash}m{25.51mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 验证排名} & {\heiti\bfseries 方法} & {\heiti\bfseries 验证 MAE} & {\heiti\bfseries 验证 RMSE} & {\heiti\bfseries 测试 MAE} & {\heiti\bfseries 测试 RMSE} \\\midrule[.35pt]
+1 & AutoRidge & 0.4993 & 0.9614 & \textbf{0.3504} & \textbf{0.6973} \\
+2 & SeasonalNaive & 0.5082 & 1.0319 & 0.3727 & 0.7758 \\
+\bottomrule[.65pt]\end{tabular}\par}
+AutoRidge 的测试 MAE 相对降低 6.00\%，但它只在 32 窗中的 18 窗胜出。以连续三窗为一块，循环配对重抽 20,000 次，两种方法的平均 MAE 之差为 $-$0.0224，重抽分布的第 2.5 至 97.5 百分位为 $-$0.0811 至 0.0307。\par
+区间跨过了零。昨日恰逢异常时，前日记录可能减轻偏差。若昨日刚转晴，今日继续晴朗，同样的加权反而会把预测拉回转晴前的水平。两种情形在平均值里合在了一起，下一步需要按天气变化程度分开比较。\par
+\clearpage
+% 3
+\bodyfont\eqsep
+\pdfbookmark[0]{第二题　天气变化会改变方法的误差排序}{s4}
+\leader{第二题　天气变化会改变方法的误差排序}
+第一题的两种方法都依赖过去的功率。把次日天气预报与昨日实况对齐，就能在起报时估计天气变化的程度，进而比较昨日曲线在不同条件下的表现。\par
+\pdfbookmark[1]{2.1　用两条已知的辐照度曲线划分场景}{s5}
+\sublead{2.1　用两条已知的辐照度曲线划分场景}
+设 $F_j$ 为未来 24 小时内第 $j$ 点的总辐照度预报，$G_j^{-}$ 为前一天同刻的实测辐照度。比较两条曲线时，先在每个时刻取绝对差再求和。这样，即使上午的日照增强、下午的日照减弱，两个方向的变化都会被保留下来。\par
+{\eqsep\[D=\frac{\sum_{j=1}^{96}|F_j-G_j^{-}|}{\sum_{j=1}^{96}(F_j+G_j^{-})}.\]}
+分母用两条曲线的总量作归一化。两条曲线重合时，D 等于零。它们的强度或出现时刻相差越大，D 通常越大。训练段中与测试起报时刻一致的 97 个窗口给出中位数 0.169885。D 不超过该值的归入低差异组，其余归入高差异组。测试段两组各有 16 窗。\par
+数据中没有预报发布时刻，实验按起报时可获得整窗预报处理。事后把预报换成当日实测值，按实测变化的训练中位数重新分组，32 窗中有 29 窗归组相同。\par
+\pdfbookmark[1]{2.2　预计变化较大时，引入预报的收益更明显}{s6}
+\sublead{2.2　预计变化较大时，引入预报的收益更明显}
+在相同时段另测两种使用天气预报的方法。DirectRidge 为每个预测步拟合岭回归，ExtraTrees 用极端随机树学习气象条件与功率的非线性关系。\footnote{P. Geurts, D. Ernst, and L. Wehenkel, “\href{https://doi.org/10.1007/s10994-006-6226-1}{Extremely Randomized Trees},” 2006, § 2.}\par
+\par\smallskip\capline{表 2　不同辐照变化场景下的测试误差（功率原始尺度）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.243}
+\begin{tabular}{>{\raggedright\arraybackslash}m{33.55mm}>{\raggedleft\arraybackslash}m{30.54mm}>{\raggedleft\arraybackslash}m{30.54mm}>{\raggedleft\arraybackslash}m{25.51mm}>{\raggedleft\arraybackslash}m{27.52mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 方法} & {\heiti\bfseries 低差异 MAE} & {\heiti\bfseries 高差异 MAE} & {\heiti\bfseries 整体 MAE} & {\heiti\bfseries 整体 RMSE} \\\midrule[.35pt]
+SeasonalNaive & \textbf{0.2054} & 0.5400 & 0.3727 & 0.7758 \\
+AutoRidge & 0.2337 & 0.4670 & 0.3504 & 0.6973 \\
+DirectRidge & 0.3048 & 0.4117 & 0.3582 & 0.5987 \\
+ExtraTrees & 0.2261 & \textbf{0.3560} & \textbf{0.2910} & \textbf{0.5601} \\
+\bottomrule[.65pt]\end{tabular}\par}
+先看低差异组。昨日曲线的测试 MAE 最低，为 0.2054，优于 ExtraTrees 的 0.2261。若改用对大偏差更敏感的均方根误差（RMSE），则是 ExtraTrees 的 0.4130 更低，昨日曲线为 0.4551。\par
+再看高差异组。ExtraTrees 在 16 窗中的 13 窗优于昨日曲线，组内 MAE 低了 0.1840。\textbf{按测试 MAE 比较，两者的相对优劣发生了反转。}\par
+低差异组中，昨日曲线的优势还取决于样本时段。验证段的 14 个低差异窗口中，ExtraTrees 的 MAE 为 0.2912，低于昨日曲线的 0.4020。\par
+\clearpage
+% 4
+\bodyfont\eqsep
+\pdfbookmark[1]{2.3　给定预报后，昨日同刻功率仍能改善预测}{s7}
+\sublead{2.3　给定预报后，昨日同刻功率仍能改善预测}
+DirectRidge 还用到起报前最近 4 个功率值。验证和测试共 64 次起报，每次这 4 个值都为零，无法区分不同窗口。为单独考察同刻功率的作用，固定 ExtraTrees，从训练段第 673 点起取相同样本，在五项预报上先加入时刻，再加入同刻功率。\par
+\par\smallskip\capline{表 3　控制训练样本和树模型后的特征对照（功率原始尺度）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.169}
+\begin{tabular}{>{\raggedright\arraybackslash}m{97.87mm}>{\raggedleft\arraybackslash}m{27.52mm}>{\raggedleft\arraybackslash}m{27.52mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 输入变量} & {\heiti\bfseries 验证 MAE} & {\heiti\bfseries 测试 MAE} \\\midrule[.35pt]
+五项气象预报 & 0.3252 & 0.2906 \\
+预报与日内时刻 & 0.3084 & 0.2536 \\
+预报、时刻与昨日同刻功率 & 0.3036 & \textbf{0.2337} \\
+预报、时刻与前两日同刻平均功率 & 0.3021 & 0.2375 \\
+预报、时刻与前七日同刻平均功率 & \textbf{0.2996} & 0.2412 \\
+\bottomrule[.65pt]\end{tabular}\par}
+比较表 3 的第二、三行。只多给模型昨日同刻的一个功率值，测试 MAE 就从 0.2536 降到 0.2337。低差异组 16 窗全部改善，高差异组也有 10 窗改善。\par
+改用两日、七日均值后，验证误差继续下降，测试误差却依次回升。历史平均能减轻单日异常，也可能削弱最近一次天气变化留下的信息。\par
+\pdfbookmark[1]{2.4　预报的时间偏差会传给功率曲线}{s8}
+\sublead{2.4　预报的时间偏差会传给功率曲线}
+四种模型平均 MAE 最大的一窗始于 6 月 6 日 17:45。把图 2 的上下两幅沿竖线对齐，可以看到预报偏差传给功率预测的过程。\par
+\par\medskip{\centering\noindent\includegraphics[width=136mm]{q2_failure.png}\par}\nobreak
+\capline{图 2　6 月 6 日至 7 日的典型误差。上图为辐照度，下图为相同时刻的功率。}
+6 月 7 日 04:30，实测辐照度已达 779，预报仅为 100.83，ExtraTrees 低估功率 2.5358。到 07:30，实测降至 93，预报仍为 577.31，同一模型转为高估 2.4309。\par
+昨日曲线未能预见变化，预报则把强日照推迟了。两条曲线各自保留了一部分有用信息，下一步要让它们共同参与对天气的判断。\par
+\clearpage
+% 5
+\bodyfont\eqsep
+\pdfbookmark[0]{第三题　先用历史推断天气，再用预报更新判断}{s9}
+\leader{第三题　先用历史推断天气，再用预报更新判断}
+图 2 中较早出现的强日照，很难靠平移或缩放昨日功率曲线来预测。若把注意力从功率转向天气，历史就有了另一种用法。连续几天的实测记录可以帮助判断当前天气。由这种天气延续或转变的概率出发，再解读次日预报，就能把两类信息联系起来。\par
+第三题给出了适合检验这一思路的条件。课程数据由参数未知的隐马尔可夫模型生成，天气状态按日演变。A、B、C 三站装机容量分别为 8、15、25 MW。每次预测只能使用本站过去七天的 672 条记录和次日 96 点的辐照度、温度预报，在当天开始时一次给出全天功率。\footnote{课程组，《随机过程期末作业》，第 2–3 页，第三题与评价指标。}\par
+历史与预报在这项任务中分别提供了过去七天的演变和次日的日内变化。由此可以提出两条能够单独检验的假设。\par
+\noindent \textbf{关于预报。} 即使全天平均水平相近，短时波动也能帮助区分天气。保留这部分信息，应当降低次日功率误差。\par
+\noindent \textbf{关于历史。} 在已经给出次日预报的条件下，七日观测仍能改善预测。它对状态选择的影响，应当集中在预报难以区分几种天气的日子。\par
+\pdfbookmark[1]{3.1　用次日预测能力选择天气状态数}{s10}
+\sublead{3.1　用次日预测能力选择天气状态数}
+令 $S_d$ 表示第 $d$ 天的隐状态，$X_d$ 为实测日特征。按日长修正辐照强度，用二阶差分衡量短时起伏。将日强度、相对辐照波动和温度波动按训练期标准化，在给定状态下用三维高斯分布描述。\par
+状态数的选择取决于这些特征能否帮助预测下一天。\footnote{J. Pohle et al., “\href{https://arxiv.org/abs/1701.08673}{Selecting the Number of States in Hidden Markov Models},” 2017, §§ 2–4.} 在前 205 天内，依次用前 77、109、141、173 天训练，每次根据七天历史评价后续 25 个目标日。给次日实际观测赋予的概率密度越高，对数分数越大。\par
+\par\smallskip\capline{表 4　开发期的状态数比较（300 个站日，平均对数预测密度越大越好）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.243}
+\begin{tabular}{>{\raggedright\arraybackslash}m{60.69mm}>{\raggedleft\arraybackslash}m{31.54mm}>{\raggedleft\arraybackslash}m{18.48mm}>{\raggedleft\arraybackslash}m{18.48mm}>{\raggedleft\arraybackslash}m{18.48mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 观测向量} & {\heiti\bfseries 独立三类混合} & {\heiti\bfseries 二态链} & {\heiti\bfseries 三态链} & {\heiti\bfseries 四态链} \\\midrule[.35pt]
+日长校正后的强度与波动 & $-$2.058 & $-$2.311 & \textbf{$-$1.727} & $-$1.748 \\
+再加入实测温度波动 & $-$1.082 & $-$1.444 & \textbf{$-$0.773} & $-$0.834 \\
+\bottomrule[.65pt]\end{tabular}\par}
+沿第二行看，把三类天气看成逐日独立出现，分数为 $-$1.082。允许昨日影响今日，三态模型提高到 $-$0.773。继续分成四态，分数回落至 $-$0.834。两组特征下，一至六态中均以三态表现最好。本文按实测强度从低到高，将它们称为阴雨、多云、晴天。\par
+\clearpage
+% 6
+\bodyfont\eqsep
+\pdfbookmark[1]{3.2　从昨日天气到次日先验}{s11}
+\sublead{3.2　从昨日天气到次日先验}
+设天气状态按日构成齐次一阶马尔可夫链。给定当天的天气状态，次日的状态分布由转移概率决定。\par
+{\eqsep\[A_{ik}=\Pr(S_{d+1}=k\mid S_d=i).\]}
+先假定昨天的天气已知。沿转移矩阵中与昨日状态对应的那一行，就能读出今天出现阴雨、多云和晴天的概率。\par
+\par\smallskip\capline{表 5　用公开全年数据估计的日转移概率与平均持续时间}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.243}
+\begin{tabular}{>{\raggedright\arraybackslash}m{29.53mm}>{\raggedleft\arraybackslash}m{26.52mm}>{\raggedleft\arraybackslash}m{26.52mm}>{\raggedleft\arraybackslash}m{26.52mm}>{\raggedleft\arraybackslash}m{38.57mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 当日状态} & {\heiti\bfseries 次日阴雨} & {\heiti\bfseries 次日多云} & {\heiti\bfseries 次日晴天} & {\heiti\bfseries 平均持续天数} \\\midrule[.35pt]
+阴雨 & \textbf{0.7572} & 0.1984 & 0.0444 & 4.12 \\
+多云 & 0.1928 & \textbf{0.6437} & 0.1635 & 2.81 \\
+晴天 & 0.0494 & 0.1708 & \textbf{0.7798} & 4.54 \\
+\bottomrule[.65pt]\end{tabular}\par}
+\noteline{注　表中概率由公开全年数据估计。每轮评测仅用当轮训练段，以前向、后向递推估计相邻状态对的期望次数，每项加 0.2 后按行归一化。三站共享转移矩阵，分别沿本站时间轴递推。}
+以最后一行为例，晴天之后有 77.98\% 的概率仍为晴天，17.08\% 的概率转为多云，直接转为阴雨的概率约为 4.94\%。在三种天气中，多云最容易结束，次日有 35.63\% 的概率转向另外两种天气。\par
+对角线还给出了持续时间。以刚进入状态 $k$ 的当天为第一天，连续停留到第 $m$ 天需要发生 $m-1$ 次自转移。记这段天气的持续天数为 $L_k$，由马尔可夫性质可得\par
+{\eqsep\[\Pr(L_k\ge m)=A_{kk}^{m-1},\qquad \mathrm{E}(L_k)=\sum_{m=1}^{\infty}A_{kk}^{m-1}=\frac{1}{1-A_{kk}}.\]}
+于是，表中一个看似不大的概率差异有了直观的时间尺度。晴天平均持续 4.54 天，多云只有 2.81 天。同样是沿用昨日的天气判断，两者所能提供的把握相差很大。\par
+实际预测时，连昨天的天气也只能根据实测记录推断。若昨天有两种可能，就要把转移矩阵相应的两行按概率加权。七日滤波的作用，正是逐日算出这组权重。\par
+把历史按先后编号为 $r=1,\ldots,7$，用 $\alpha_r(k)$ 表示看到第 $r$ 天为止的观测后，天气处于状态 $k$ 的概率。给定状态路径，各日观测条件独立，状态 $k$ 的观测密度记作 $f_k$。第一天的状态概率正比于初始概率与观测密度之积，此后按同一规则递推。\footnote{L. R. Rabiner, “\href{https://doi.org/10.1109/5.18626}{A Tutorial on Hidden Markov Models},” 1989, § III.}\par
+{\eqsep\[\alpha_r(k)\ \propto\ f_k(X_r)\sum_i\alpha_{r-1}(i)A_{ik},\qquad p_k^-=\sum_i\alpha_7(i)A_{ik}.\]}
+第一式先按转移概率向前推一天，再乘上当天实测值的密度，最后归一化。走到第七天后，次日实测尚不可见，只做向前预测这一步。所得的 $p_k^-$ 就是次日预报到来之前的状态概率。\par
+\clearpage
+% 7
+\bodyfont\eqsep
+\pdfbookmark[1]{3.3　日均水平接近时，短时起伏能辨认多云}{s12}
+\sublead{3.3　日均水平接近时，短时起伏能辨认多云}
+读入次日预报后，最直接的做法是比较一天的平均日照强度。这样可以区分持续阴雨与稳定晴天，却容易混淆两种过程。一种是日照全天较平稳，另一种是强弱频繁交替。两条曲线的平均值可以很接近，逐时功率却相差很远。\par
+为了让这种起伏显现出来，先扣除一天中可以预期的平滑变化。在课程数据中，温度与辐照度两条预报曲线彼此关联。第一段 77 天的 A 站温度预报中，日谐波振幅约为 5 $^\circ\mathrm{C}$，峰值接近 14 时。用这个规律扣除气温的日周期，再拟合辐照度预报。\par
+{\eqsep\[r_j=T_j^f-\overline{T^f}-5\cos\!\left(\frac{2\pi(j-56)}{96}\right),\qquad F_j\simeq E_j(a+b\,r_j).\]}
+从午夜起以 $j=0,\ldots,95$ 编号。$E_j$ 在白天取 $\sin^{1.18}(\pi u_j)$，其中 $u_j$ 是从日出到日落的相对位置，夜间取零。逐日拟合日照边界及 $a,b$ 后，日照段的预报重构 RMSE 平均仅为 0.00043 W/m$^2$。同一预报与白天实测辐照度的 MAE 则为 67.60 W/m$^2$。两列预报间的紧密关系使提取共同变化成为可能，而预测实况仍需进一步校正。\par
+令 $x_j=a/b+r_j$ 表示两列预报的共享信号。用训练期估计的下界 $L$ 和上界 $U$ 将其归一化。为使 logit 变换取有限值，先将归一化结果限制在 $[0.0005,0.9995]$ 内。\footnote{J. W. Hansen, “\href{https://doi.org/10.1016/S0168-1923(99)00003-9}{Stochastic Daily Solar Irradiance for Biological Modeling Applications},” 1999, 53–63.}\par
+{\eqsep\[v_j=\mathrm{clip}\!\left(\frac{x_j-L}{U-L},0.0005,0.9995\right),\qquad z_j=\log\frac{v_j}{1-v_j}.\]}
+图 3 中，每个点代表一个站日。横轴为 $z_j$ 的全天均值，纵轴为相邻 15 分钟增量的标准差，颜色和形状表示由实测记录推断的天气。\par
+\par\medskip{\centering\noindent\includegraphics[width=153mm]{signals.png}\par}\nobreak
+\capline{图 3　公开全年 1,095 个站日的预报信号。横向比较日均水平，纵向比较短时起伏。}
+沿横轴读，阴雨多在左侧，晴天多在右侧。把视线移到中央，取日均值介于 $-$0.5 和 0.5 之间的 192 个站日。其中阴雨 54 个、多云 108 个、晴天 30 个，三类天气在横向上明显重叠。\par
+再沿纵轴读。在这些站日中，阴雨和晴天的波动中位数分别为 0.154 和 0.141，多云则达到 0.224。\textbf{日均水平相近时，波动大小提供了另一条区分天气的依据。} 因此保留日均值和增量标准差的对数，共同作为预报证据。\par
+\clearpage
+% 8
+\bodyfont\eqsep
+\pdfbookmark[1]{3.4　把两类证据合成一条功率曲线}{s13}
+\sublead{3.4　把两类证据合成一条功率曲线}
+现在有两份关于次日的信息。历史给出了三种天气出现的先验概率 $p_k^-$。预报给出了当日特征 $H=(\overline z,\log\mathrm{sd}(\Delta z))$。用训练期滤波概率作权重，分别拟合三类天气下 $H$ 的二维高斯密度 $g_k$，便可衡量这份预报与各类天气的相符程度。\par
+假定次日天气状态给定后，预报特征与此前的实测历史条件独立。由贝叶斯公式，两份证据可按状态逐项相乘，再除以三项之和。\par
+{\eqsep\[q_k=\frac{p_k^-\,g_k(H)}{\sum_i p_i^-\,g_i(H)},\qquad \widehat k=\underset{k}{\mathrm{arg\,max}}\ q_k.\]}
+假如预报对晴天和阴雨给出的支持相近，哪种天气更可能延续就格外重要。反过来，预报若明显支持其中一类，历史的影响往往会减弱。V2 选取后验概率最大的状态，用它决定当天的辐照度校正曲线。\par
+天气状态影响功率有两条途径。它决定一天的总体出力水平，也决定对短时起伏的响应。沿用图 3 的日均信号 $\overline z$，把每一时刻的信号拆成均值和偏离均值的部分，便能分别估计两种影响。\footnote{B. Schulz et al., “\href{https://doi.org/10.1016/j.solener.2021.03.023}{Post-Processing Numerical Weather Prediction Ensembles},” 2021, 1016–1031.}\par
+{\eqsep\[\widehat G_j=1000\,B_j\left[\beta_{0,\widehat k}+\beta_{1,\widehat k}\overline z+\beta_{2,\widehat k}(z_j-\overline z)\right]_+.\]}
+这里 $B_j=E_j(\ell/48)^{1.2}$ 表示日照的基本轮廓，$\ell$ 为日照时长折合的采样间隔数，方括号取非负部分。括号内前两项调节整日强度，最后一项只随日内偏离而变。各状态用训练期实测辐照度拟合，按状态概率和日照强度加权，采用平滑绝对损失。\par
+在全年拟合中，日内偏离项的系数在阴雨、多云、晴天下分别为 0.0331、0.1222、0.0087。同样一次预报波动，选为多云时会在校正曲线上留下更明显的起伏。选错天气的代价因而可能覆盖一整天。\par
+最后把辐照度换算为功率。光伏出力近似随辐照度增加，并受组件温度影响。\footnote{A. P. Dobos, \href{https://doi.org/10.2172/1158421}{PVWatts Version 5 Manual}, 2014, “DC Power.”} 用环境气温加上与辐照度成正比的温升近似组件温度，展开一阶温度修正，得到以下三项。记 $g_j=\widehat G_j/1000$，$C_s$ 为场站容量。\par
+{\eqsep\[\widehat P_{s,j}=C_s\,\mathrm{clip}\!\left(c_{1s}g_j+c_{2s}g_j T_j^f+c_{3s}g_j^2,0,1\right).\]}
+三站各自用实测气象与功率拟合系数。预测时换入校正辐照度与预报温度，逐点输出 96 个功率值。至此，历史和预报各自的作用都有了可以单独检验的环节。\par
+\clearpage
+% 9
+\bodyfont\eqsep
+\pdfbookmark[1]{3.5　加入预报波动特征，九轮评测的误差均下降}{s14}
+\sublead{3.5　加入预报波动特征，九轮评测的误差均下降}
+从 2025 年初取 77 天训练，每轮增加 32 天，直至 333 天。每轮在随后的 32 天中，从第 8 天起用前七天预测当日，逐日滚动至第 32 天。\par
+每站每轮有 25 个目标日，九轮共计 675 个站日、64,800 点。每次调用都重新初始化滤波器，同站每个目标日只计一次。\par
+各站将含夜间的逐点 MAE 除以容量，再对三站等权平均。记 $N_s$ 为目标日数，$e_{sdj}$ 为预测功率减去实测功率，课程指标为\par
+{\eqsep\[\mathrm{nMAE}=\frac{100\%}{3}\sum_{s\in\{A,B,C\}}\frac{\sum_{d=1}^{N_s}\sum_{j=0}^{95}|e_{sdj}|}{96N_s C_s}.\]}
+课程基线按站由辐照度预报估计功率。早期模型 V1 用 48 个相似日校正预报，三态模型 V2 用后验概率选择校正曲线。\par
+\par\smallskip\capline{表 6　相同目标日上的三站等权 nMAE（\%）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedright\arraybackslash}m{46.62mm}>{\raggedleft\arraybackslash}m{16.47mm}>{\raggedleft\arraybackslash}m{21.49mm}>{\raggedleft\arraybackslash}m{25.51mm}>{\raggedleft\arraybackslash}m{17.47mm}>{\raggedleft\arraybackslash}m{17.47mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 样本范围} & {\heiti\bfseries 站日数} & {\heiti\bfseries 昨日功率} & {\heiti\bfseries 原版岭回归} & {\heiti\bfseries V1} & {\heiti\bfseries V2} \\\midrule[.35pt]
+早期开发窗口 & 300 & 5.3004 & 3.8098 & 3.2649 & 2.7906 \\
+较早四折的等距样本 & 48 & 4.3972 & 3.2825 & 2.5174 & 2.1373 \\
+课程默认验证 & 12 & 2.4727 & 1.8383 & 1.6906 & 1.2357 \\
+冻结前另留日期 & 45 & 3.1969 & 2.8956 & 2.3981 & 1.7797 \\
+其余公开窗口 & 270 & 3.6887 & 2.5198 & 2.0798 & 1.6630 \\
+\textbf{全部公开窗口} & \textbf{675} & \textbf{4.4010} & \textbf{3.1603} & \textbf{2.6519} & \textbf{2.1981} \\
+\bottomrule[.65pt]\end{tabular}\par}
+\noteline{前四轮为开发段。后五轮的第 8、16、24、32 天构成较早四轮的 48 个样本和最后一轮的 12 个默认样本，第 12、20、28 天为冻结前另留的 45 个样本。前五行的目标日互不重复。}
+V2 在九轮中均优于原版，整体 nMAE 相对降低 30.45\%。反复依据开发段表现选择模型，可能使模型过度适应这段时间的天气组合。为此，冻结前另留 45 个站日作复核，nMAE 由 2.8956\% 降至 1.7797\%。表 7 逐项移除预测环节，比较各自的贡献。\par
+\par\smallskip\capline{表 7　分别移除一个预测环节后的 nMAE（\%）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{>{\raggedright\arraybackslash}m{40.59mm}>{\raggedleft\arraybackslash}m{17.47mm}>{\raggedleft\arraybackslash}m{17.47mm}>{\raggedleft\arraybackslash}m{17.47mm}>{\raggedleft\arraybackslash}m{21.49mm}>{\raggedleft\arraybackslash}m{30.54mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 模型} & {\heiti\bfseries A 站} & {\heiti\bfseries B 站} & {\heiti\bfseries C 站} & {\heiti\bfseries 三站平均} & {\heiti\bfseries 增量（百分点）} \\\midrule[.35pt]
+\textbf{完整 V2} & \textbf{1.8981} & \textbf{2.5895} & \textbf{2.1067} & \textbf{2.1981} & \textbf{—} \\
+去除预报波动特征 & 2.4436 & 3.2864 & 2.7182 & 2.8161 & +0.6180 \\
+去除历史先验 & 2.0523 & 2.5580 & 2.2842 & 2.2982 & +0.1001 \\
+去除日内校正项 & 2.0226 & 2.6719 & 2.1972 & 2.2972 & +0.0992 \\
+\bottomrule[.65pt]\end{tabular}\par}
+去掉波动特征使误差上升 0.6180 个百分点，恢复它在九轮中均有效，支持第一条假设。去掉历史先验则只上升 0.1001 个百分点，B 站还略有改善。\par
+\clearpage
+% 10
+\bodyfont\eqsep
+\pdfbookmark[1]{3.6　历史先验的作用集中在少数难以判别的日子}{s15}
+\sublead{3.6　历史先验的作用集中在少数难以判别的日子}
+表 5 中，晴天平均能延续四天半。表 7 中，去掉历史的影响却很小。理解这一点的关键在于，第二次比较已经给出了次日预报。预报本身指向明确时，历史虽然改变了后验概率，排在首位的状态却常常保持不变。\par
+在去除历史的对照中，用训练期各状态的平均滤波概率替代七日先验。675 个站日中，加入历史后有 661 个仍选中同一条校正曲线。课程默认验证的 12 个站日均在其中，无一改判，两种配置的 nMAE 同为 1.2357\%。在发生改判的 14 个站日中，11 个改善、3 个变差。\par
+\textbf{总体改善等于发生改判的比例乘以改判日的平均改善。} 本次改判日的 nMAE 平均降低 4.8279 个百分点，折算到全部站日就得到表 7 的数值。\par
+{\eqsep\[\frac{14}{675}\times 4.8279\simeq 0.1001.\]}
+在去掉历史的对照中，按前两名的状态概率差由小到大排序。差值最小的 68 个站日包含了 12 次改判。这一集中现象支持第二条假设。不过，即使改判方向相同，得失仍可能相反。\par
+\par\medskip{\centering\noindent\includegraphics[width=155mm]{prior.png}\par}\nobreak
+\capline{图 4　C 站的两次改判。两天均由晴天改判为阴雨，实测曲线支持的判断恰好相反。}
+\textbf{5 月 19 日，历史补足了预报的弱证据。} 这份预报对晴天和阴雨的似然比只有 1.08。按训练期频率计算，晴天概率为 50.86\%，仅略占上风。七日历史给出的阴雨先验却达 82.24\%，更新后阴雨概率升到 96.21\%。曲线随之下移，误差由 16.2967\% 降至 1.7975\%。\par
+\textbf{9 月 2 日，历史使模型低估了转晴的可能。} 这次预报对晴天的支持是阴雨的 6.28 倍。可是历史给出的阴雨对晴天先验赔率达到 22.34。按贝叶斯公式，更新后的赔率仍约为 22.34 ÷ 6.28 = 3.56。模型再次下调曲线，误差从 0.4959\% 升至 12.4174\%。\par
+B 站仅有的一次改判也增大了误差。这就解释了表 7 中 B 站与另外两站的差异。\par
+\clearpage
+% 11
+\bodyfont\eqsep
+\pdfbookmark[1]{3.7　多云日约四成的逐点误差在日平均中抵消}{s16}
+\sublead{3.7　多云日约四成的逐点误差在日平均中抵消}
+图 4 展示了整条曲线偏高或偏低的情形。第二题图 2 中还有另一种情形。6 月 7 日两个标记时刻的误差分别为 $-$2.5358 和 +2.4309。先求平均再取绝对值，结果约为 0.05。逐点取绝对值再求平均，结果却有 2.48。两个方向的偏差在求平均时几乎抵消了。\par
+同样的比较可以用在一天的 96 个时刻上。记 $\varepsilon_j$ 为当日第 $j$ 点的功率误差占本站容量的百分比。令 $B$ 表示当日平均误差的绝对值，$M$ 表示当日逐点绝对误差的均值。三角不等式给出\par
+{\eqsep\[B=\left|\frac{1}{96}\sum_{j=0}^{95}\varepsilon_j\right|\ \leq\ \frac{1}{96}\sum_{j=0}^{95}|\varepsilon_j|=M.\]}
+如果所有时刻都偏低，$B$ 与 $M$ 相等。若有些时刻偏高、另一些时刻偏低，$M-B$ 就记录了这些误差在日平均中相互抵消的部分。按 V2 给各站日选出的天气状态分组，分别计算这两项。\par
+\par\smallskip\capline{表 8　公开滚动评测的站日误差分解（单位为 \%）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.286}
+\begin{tabular}{>{\raggedright\arraybackslash}m{22.5mm}>{\raggedleft\arraybackslash}m{15.46mm}>{\raggedleft\arraybackslash}m{26.52mm}>{\raggedleft\arraybackslash}m{31.54mm}>{\raggedleft\arraybackslash}m{22.5mm}>{\raggedleft\arraybackslash}m{26.52mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 预测状态} & {\heiti\bfseries 站日数} & {\heiti\bfseries 整日净偏差 B} & {\heiti\bfseries 抵消部分 M $-$ B} & {\heiti\bfseries 逐点误差 M} & {\heiti\bfseries 误差总量占比} \\\midrule[.35pt]
+阴雨 & 222 & 1.3177 & 0.4343 & 1.7521 & 26.2\% \\
+\textbf{多云} & \textbf{231} & \textbf{2.2334} & \textbf{1.4952} & \textbf{3.7286} & \textbf{58.1\%} \\
+晴天 & 222 & 0.9382 & 0.1132 & 1.0515 & 15.7\% \\
+\bottomrule[.65pt]\end{tabular}\par}
+\noteline{各列先在站日内计算，再在组内取平均。末列为该组所有站日的 M 之和占全部 675 个站日 M 之和的比例。}
+\textbf{多云只占站日数的 34.2\%，却贡献了全部归一化绝对误差的 58.1\%。} 其中，整日净偏差 2.2334\% 已经超过晴天的全部逐点误差。另有 1.4952 个百分点在日平均中被抵消，约占多云逐点误差的四成。只考察全天平均功率，会漏掉这部分误差。\par
+模型由此面临两个不同的决策。要尽量少判错天气，应选后验概率最大的状态。要使功率的期望绝对误差最小，则应取给定信息后该时刻功率的条件中位数。\footnote{T. Gneiting, “\href{https://doi.org/10.1198/jasa.2011.r10138}{Making and Evaluating Point Forecasts},” 2011, § 2.}\par
+以 $\mathcal I$ 表示历史和预报，$F_k$ 表示给定状态 $k$ 后某一时刻的功率分布函数。由全概率公式，需要取中位数的分布为\par
+{\eqsep\[F(y\mid\mathcal I)=\sum_{k=1}^3\Pr(S=k\mid\mathcal I)\,F_k(y\mid\mathcal I).\]}
+V2 采用最可能状态的校正曲线。上式保留了两层不确定性。图 4 中转晴与持续阴雨的分歧体现在各状态的概率上。表 8 中多云日内的起伏则需要通过各时刻的状态条件分布来刻画。\par
+\clearpage
+% 12
+\bodyfont\eqsep
+\pdfbookmark[1]{3.8　更换天气路径后，多云的平均误差仍然最高}{s17}
+\sublead{3.8　更换天气路径后，多云的平均误差仍然最高}
+表 8 用模型选出的天气状态分组。模型可能把一些本就难以判断的日子归入多云，从而抬高这一组的误差。补充验证换一种分组依据，先生成新的天气路径，保留生成时的状态标签，再让冻结的预测程序逐个样本给出预测。\par
+模拟借鉴按日生成天气状态、再描述日内起伏的分层思路。\footnote{B. O. Ngoko, H. Sugihara, and T. Funaki, “\href{https://doi.org/10.1016/j.solener.2014.02.026}{Synthetic Generation of High Temporal Resolution Solar Radiation Data Using Markov Models},” 2014, 160–170.} 用公开的 365 天拟合状态转移，每个场站分别生成新路径。对路径上的每一天，按天气状态与日长匹配历史记录，组合两个相近历史日的扰动，保留温度和辐照度预报之间的联系。\par
+预测器仍只用公开训练数据拟合。每批为每站抽取 12 个互不重叠的八日窗口，用前七日预测第八日，合计 36 个站日。第一组取 2026 年年初连续 96 天，第二组取每月前八天。两组各 64 批，共 4,608 个目标站日。\par
+为检验模拟数据与公开记录的接近程度，两者均取每月前八天。公开记录和模拟样本的平均出力分别占装机容量的 12.92\% 和 13.10\%，白天辐照度预报的 MAE 分别为 65.68 和 68.30 W/m$^2$。两者的出力水平与预报误差量级相近。\par
+\par\smallskip\capline{表 9　每批 36 个目标站日的 nMAE 分布（\%）}\nobreak
+{\centering\fontsize{10.5bp}{14.2bp}\selectfont\setlength{\tabcolsep}{3.7pt}\arrayrulecolor{rulegray}
+\renewcommand{\arraystretch}{1.259}
+\begin{tabular}{>{\raggedright\arraybackslash}m{20.49mm}>{\raggedleft\arraybackslash}m{20.49mm}>{\raggedleft\arraybackslash}m{17.47mm}>{\raggedleft\arraybackslash}m{18.48mm}>{\raggedleft\arraybackslash}m{48.63mm}>{\raggedleft\arraybackslash}m{19.48mm}}\toprule[0.7pt]
+\rowcolor{headgray}{\heiti\bfseries 日历} & {\heiti\bfseries 原版均值} & {\heiti\bfseries V1 均值} & {\heiti\bfseries V2 均值} & {\heiti\bfseries V2 第 5 至 95 百分位} & {\heiti\bfseries 优于原版} \\\midrule[.35pt]
+年初连续 & 2.6530 & 2.1894 & \textbf{1.8918} & 1.5176 至 2.3252 & 63 / 64 \\
+全年按月 & 3.0794 & 2.4835 & \textbf{2.1060} & 1.7301 至 2.4908 & 64 / 64 \\
+\bottomrule[.65pt]\end{tabular}\par}
+V2 在 128 批中有 127 批优于原版。表 9 的百分位数反映各批次间的误差波动。全年按月取样时，V2 的平均 nMAE 比年初连续取样高 0.2142 个百分点。\par
+再按生成时的天气标签分组。全年按月取样的 64 批中，V2 在阴雨、多云、晴天的平均 nMAE 分别为 1.6841\%、3.4834\% 和 1.0126\%。年初连续取样也得到相同的排序。与表 8 对照可见，\textbf{更换天气路径和分组依据后，多云日的平均误差仍然最高。}\par
+\pdfbookmark[0]{结论}{s18}
+\leader{结论}
+回到开篇的 05:45。昨日同一时刻的功率能成为预测起点，首先因为日照有稳定的日周期，也因为偏离平均曲线的部分往往能延续到第二天。两日加权缓和了单日偏差，一旦天气明显改变，昨日与前日也可能同时失去代表性。\par
+预报提供了判断这种变化的依据。三站实验中，加入短时波动使 nMAE 下降 0.6180 个百分点，加入七日历史使其下降 0.1001 个百分点。前者帮助辨认日均水平相似的天气，后者在少数状态难分的日子改变了曲线选择。\par
+\textbf{天气的持续性使历史观测具有预测价值，预报的区分度决定了这份信息还能发挥多大作用。} 天气可能转折时，保留各状态的后验权重，可以减轻一次误判对整日预测的影响。多云状态已经明确时，下一步的重点是刻画各时刻出力的条件分布，按逐点绝对误差选择预测值。\par
+\clearpage
+% 13
+\bodyfont\eqsep
+\pdfbookmark[0]{附录　实验复现与项目分工}{s19}
+\leader{附录　实验复现与项目分工}
+\noindent \textbf{成员分工}　刘睿霖（2453712），单人组，负责数据处理、工作流复现、算法实现、实验设计与分析、模拟验证和报告撰写。\par
+\noindent \textbf{GitHub 账号}　LINRUILIU　　　\textbf{小组 Fork}　\href{https://github.com/LINRUILIU/Wanxiang}{https://github.com/LINRUILIU/Wanxiang}\par
+\noteline{本组自行设计辐照变化分组，提取气象预报的共享信号并构建分状态校正模型。所用方法的文献依据见正文脚注。}
+\noteline{\textbf{版本与环境}　Wanxiang 065315cc5542，Windows 11 x64，CPython 3.11.18，CPU 单线程。NumPy 1.26.4、pandas 2.1.4、scikit-learn 1.6.1、MLForecast 1.0.2、StatsForecast 2.0.2、Optuna 4.5.0。}
+\noteline{路线 B 设预测长度、步长、季节周期均为 96，上下文 672。训练内搜索 3 组，验证保留前 2 名。AutoRidge 标准化后用 96 阶滞后量做无截距回归，惩罚系数 4.562047。}
+\noteline{第二题使用总辐照度、直射辐照度、温度、湿度、风速预报。DirectRidge 加入最近 4 点功率，惩罚系数 1。ExtraTrees 取 128 棵树，叶节点至少 20 个样本。课程基线按站做无截距岭回归，输入为辐照度预报除以 1,000，惩罚系数 1。}
+\noteline{\textbf{复现命令}　将 station00.csv 放入 Wanxiang/packages/energy-expert/dataset/PVOD/，在 q3 目录放入 train.csv，随后在实验包根目录执行以下命令。}
+{\noindent\shortfont\texttt{python -X utf8 -m pip install -r requirements.txt}\par}
+{\noindent\shortfont\texttt{python -X utf8 -B reproduce.py --out reproduced}\par}
+\noteline{\textbf{评测与样本隔离}　课程评测脚本 run.py 未作改动。预测程序对每个样本独立初始化滤波器，只读取本站前七日历史与次日预报，样本间不传递测试信息。}
+\noteline{随机种子依次为搜索 0、绘图 42、树模型与配对重抽 2453712。V2 确定性初始化。模拟拟合用 17、47、89、131，生成用 245371200 至 245371327。}
+\pdfbookmark[0]{参考文献}{s20}
+\leader{参考文献}
+\bibentry{Dobos, A. P. \href{https://doi.org/10.2172/1158421}{PVWatts Version 5 Manual}. National Renewable Energy Laboratory, NREL/TP-6A20-62641 (2014).}
+\bibentry{Geurts, P., D. Ernst, and L. Wehenkel. \href{https://doi.org/10.1007/s10994-006-6226-1}{Extremely Randomized Trees}. Machine Learning 63 (2006), 3–42.}
+\bibentry{Gneiting, T. \href{https://doi.org/10.1198/jasa.2011.r10138}{Making and Evaluating Point Forecasts}. Journal of the American Statistical Association 106, no. 494 (2011), 746–762.}
+\bibentry{Hansen, J. W. \href{https://doi.org/10.1016/S0168-1923(99)00003-9}{Stochastic Daily Solar Irradiance for Biological Modeling Applications}. Agricultural and Forest Meteorology 94, no. 1 (1999), 53–63.}
+\bibentry{Ngoko, B. O., H. Sugihara, and T. Funaki. \href{https://doi.org/10.1016/j.solener.2014.02.026}{Synthetic Generation of High Temporal Resolution Solar Radiation Data Using Markov Models}. Solar Energy 103 (2014), 160–170.}
+\bibentry{Pohle, J., R. Langrock, F. van Beest, and N. M. Schmidt. \href{https://arxiv.org/abs/1701.08673}{Selecting the Number of States in Hidden Markov Models: Pitfalls, Practical Challenges and Pragmatic Solutions}. arXiv 1701.08673 (2017).}
+\bibentry{Rabiner, L. R. \href{https://doi.org/10.1109/5.18626}{A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition}. Proceedings of the IEEE 77, no. 2 (1989), 257–286.}
+\bibentry{Schulz, B., M. El Ayari, S. Lerch, and S. Baran. \href{https://doi.org/10.1016/j.solener.2021.03.023}{Post-Processing Numerical Weather Prediction Ensembles for Probabilistic Solar Irradiance Forecasting}. Solar Energy 220 (2021), 1016–1031.}
+\bibentry{Tashman, L. J. \href{https://doi.org/10.1016/S0169-2070(00)00065-0}{Out-of-Sample Tests of Forecasting Accuracy: An Analysis and Review}. International Journal of Forecasting 16, no. 4 (2000), 437–450.}
+\end{document}

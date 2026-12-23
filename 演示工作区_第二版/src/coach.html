@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="刘睿霖">
+<title>逐幕讲稿 · 次日光伏预测</title>
+<style>
+{{FONTS}}
+:root{--ink:#102c3c;--muted:#506b75;--a:#0d7466;--a2:#146655;--accent:#934d19;--rule:#c9d4ce;--paper:#f8f6ee;--warm:#feedd0}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);background:var(--paper)}
+body,button,select{font:470 16px/1.6 Beam,"Microsoft Yahei",sans-serif}
+button{color:var(--ink);border-radius:5px;background:none;padding:.42em .77em;border:1px solid #bccbc8;cursor:pointer;font-weight:540;white-space:nowrap;transition:background .15s}
+button:hover{background:#e4e9e2}button:active{translate:0 1px}button:focus-visible,summary:focus-visible{outline:3px solid #cb7435;outline-offset:2px}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fffcf3}button.primary:hover{background:#1d4657}
+button.live{color:#fff;background:var(--a);border-color:var(--a)}
+button[disabled]{opacity:.36;cursor:auto}
+b,strong,h1,h2,p,figure{margin:0}strong,b{font-weight:620}
+.num, time, output{font-family:Folio,Georgia,serif;font-variant-numeric:tabular-nums}
+#desk{max-width:1880px;margin:0 auto;padding:0 clamp(22px,4.6vw,82px)}
+header,.row,.control,.bar,.stepper,.clock,.titlebox,.page-title,.foot{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:clamp(14px,2.5vh,34px) 0;border-bottom:1px solid var(--rule)}
+header .row{gap:clamp(14px,2vw,40px)}#label{font-weight:685;font-size:clamp(18px,1.35vw,24px)}
+small,.minor,summary,.source{font-size:15px;color:var(--muted)}
+output{font-weight:580;color:var(--a);font-size:1.27em}
+.clock{flex:0 0 auto;gap:6px}#elapsed{display:none}#elapsed.show{display:flex}#allowance{font-size:15px;color:var(--a);white-space:nowrap;margin-left:.5em;font-variant-numeric:tabular-nums}
+.control{flex-wrap:wrap;gap:7px}.control button{font-size:15px}
+#drive{font-weight:590;color:var(--a)}
+#stop{display:none}
+#desk.connected #stop{display:block}
+#liveText{font-weight:570;color:var(--a)}
+#progress{height:3px;position:relative;margin-top:-2px}
+#progress span{display:block;position:absolute;background:var(--a);height:100%;width:0}
+main{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:clamp(24px,4vw,76px);padding:clamp(23px,4.7vh,58px) 0 clamp(16px,2.8vh,38px);align-items:start}
+figure img{width:100%;height:auto;aspect-ratio:16/9;display:block;outline:1px solid #1431462b;margin-block-end:14px}
+figcaption{font-size:clamp(15px,1.14vw,20px);line-height:1.69;color:var(--muted)}figcaption b{color:var(--accent);margin-right:.7em}
+.titlebox{justify-content:space-between;color:var(--muted);font-weight:530;line-height:1.35}
+#slot{font-size:clamp(17px,1.5vw,27px);font-weight:610;color:var(--a)}
+#position{color:var(--a);margin-right:12px;}
+h1{font-weight:645;font-size:clamp(25px,2.3vw,43px);line-height:1.32;letter-spacing:.015em;margin:12px 0 .65em}
+#script{min-height:6.5em}
+#script p{font-size:var(--script,clamp(21px,1.82vw,34px));line-height:1.63;margin:.55em 0;display:grid;grid-template-columns:2.44em 1fr;gap:0;align-items:start;transition:color .15s}
+#script time{font-size:.7em;line-height:2.44;color:var(--a);font-weight:630;user-select:none}
+#desk.connected #script p{color:var(--muted)}#desk.connected #script p.now{color:#071c2b;font-weight:575}
+#desk.connected #script p.now time{color:var(--accent)}
+.steps{padding-top:12px;position:relative}
+.bar{height:8px;background:#d3ded7;position:relative;border-radius:1px;overflow:hidden}
+.bar span{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--a)}
+.bar i{position:absolute;width:2px;background:var(--paper);height:100%}
+.hintrow,.barline{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.barline{margin:5px 0 12px;line-height:1.4}.barline output{font-size:1.12em}
+#tick{color:var(--a);font-weight:630}
+.stepper{padding:1.35em 0;justify-content:space-between;border-top:1px solid var(--rule)}#nextname{font-size:clamp(16px,1.34vw,23px);font-weight:585}
+nav{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));margin-bottom:18px;gap:4px}
+nav button{border:0;border-top:3px solid var(--rule);border-radius:0;font-size:clamp(15px,1.12vw,20px);font-weight:560;padding:.36em .1em;text-align:center;color:var(--muted)}
+nav button:nth-child(6n+7){margin-inline-start:6px}
+nav button[aria-current]{background:#dce9e1;border-color:var(--a);font-weight:730;color:var(--a)}
+#brief{padding-top:.7em;border-top:1px solid var(--rule);color:var(--muted);font-weight:470;margin:0 0 .85em;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ink);font-weight:580}details p{padding:8px 0 13px;font-size:16px;line-height:1.85;letter-spacing:.005em}
+#guide{margin-bottom:2em;gap:7px}
+#guide b{color:var(--ink);font-weight:620}#guide p{color:var(--muted);max-width:92ch}
+kbd{font:540 .95em Beam;background:#e4e9e2;border-radius:3px;padding:.04em .32em;color:var(--ink)}
+#tip{font-size:clamp(14px,1.06vw,19px);color:var(--muted)}
+#manuscript{display:none}
+#script p span,.mouth p span{display:block;text-wrap:balance;text-align:start;line-break:strict}
+#bibliography{color:var(--muted);margin-bottom:.85em}
+#refs{padding-inline-start:1.8em;font-size:16px;line-height:1.7;max-width:115ch}
+#refs li{margin-block:.56em;overflow-wrap:anywhere}
+#refs a,#method a{color:var(--a2);text-decoration-thickness:1px;text-underline-offset:.17em}
+#refs strong{color:var(--ink);margin-right:.65em}
+#method{display:grid;gap:.3em;max-width:100ch;margin-bottom:1em;overflow-wrap:anywhere}
+@media(max-height:810px) and (min-width:940px){header{padding:13px 0}main{padding:22px 0 18px}.stepper{padding:.8em 0}h1{margin:.27em 0 .48em}#script p{line-height:1.48;margin:.47em 0}#script time{line-height:2.2}nav{margin-bottom:10px}nav button{padding-block:.2em}}
+@media(max-width:1060px){.byline{display:none}#desk{padding:0 3vw}.minor{font-size:14px}#tip{font-size:14px}.control{gap:4px}.control button{font-size:14px}nav{gap:2px}}
+@media(max-width:820px){#elapsed.show{display:none}header{align-items:flex-start;flex-wrap:wrap;gap:9px;padding-block:9px 13px}.titlebox{font-size:14px}main{display:flex;flex-direction:column-reverse;gap:9px;padding:20px 0;width:100%}#speech,figure{width:100%}#script{min-height:0}figure img{max-width:500px}figure{display:grid;grid-template-columns:1fr 1fr;gap:16px}nav{grid-template-columns:repeat(9,1fr)}.stepper{flex-wrap:wrap;gap:9px;padding:11px 0}#desk{padding:0 4vw}#desk.connected #stop{display:inline-block}}
+@media(max-width:500px){figure{display:block}#label{font-size:17px}#elapsed{display:none}.control button{font-size:14px;padding-inline:.57em}.stepper .control{width:100%}.stepper .control button{flex:1 0 auto}.titlebox{gap:5px}#slot{font-size:16px}.minor{font-size:13px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{background:white;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #desk{display:none}#manuscript{display:block}
+ .folio{width:210mm;height:296.6mm;break-after:page;page-break-inside:avoid;position:relative;
+   padding:12mm 14mm 11mm;display:grid;grid-template-rows:23mm repeat(3,minmax(0,1fr)) 11mm;align-items:stretch}
+ .folio:last-child{break-after:auto}
+ .page-title{justify-content:space-between;align-items:flex-start;line-height:1.35;letter-spacing:.02em}
+ .page-title h2{font-size:18pt;font-weight:655;margin-bottom:1.8mm}
+ .page-title .meta{color:var(--muted);font-size:10pt;font-weight:500}
+ .page-title .budget{font-size:15pt;font-weight:560;color:var(--a);margin-top:.4mm}
+ article{display:grid;grid-template-columns:57mm minmax(0,1fr);gap:6mm;align-content:center;border-top:.35mm solid var(--rule);padding:3mm 0;break-inside:avoid}
+ article img{display:block;align-self:start;width:100%;aspect-ratio:16/9;outline:.2mm solid #cdd5d3;margin:1.5mm 0 2.4mm}
+ article .cue{color:var(--muted);font-size:9.5pt;line-height:1.57;text-align:justify}
+ article .cue b{color:var(--accent);margin-right:1.3mm}
+ .shot{display:flex;gap:3mm;align-items:baseline;justify-content:space-between;margin-bottom:2.6mm;line-height:1.38}
+ .shot h3{font-weight:660;margin:0;font-size:13.7pt}
+ .shot .num{color:var(--a);white-space:nowrap;font-size:11pt;font-weight:650}
+ .shot i{font-style:normal;color:var(--a);font-weight:650;margin-right:.5em}
+ .mouth p{font-size:12.7pt;display:grid;grid-template-columns:9.5mm auto;line-height:1.72;margin:1.5mm 0;text-align:justify;word-break:normal}
+ .mouth p time{font-weight:600;font-size:9.4pt;color:var(--a);line-height:2.29}
+ .foot{border-top:.35mm solid var(--rule);justify-content:space-between;font-size:9.7pt;color:var(--muted);align-self:stretch;padding-top:2mm}
+ .foot .num{color:var(--ink);font-weight:640;font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div id="desk">
+ <header>
+   <div class="row"><strong id="label">次日光伏预测 · 逐幕讲稿</strong><span class="byline minor">刘睿霖　2453712</span></div>
+   <div class="clock" id="elapsed"><small>实讲</small><output id="wall">00:00</output><span id="allowance">机动 00:37</span></div>
+   <div class="control"><button id="pop" class="primary">打开投影窗</button><button id="timed">从头连播</button><button id="stop">暂停</button><button id="print">打印</button></div>
+ </header>
+ <div id="progress"><span></span></div>
+ <main>
+  <figure>
+    <img id="still" alt="">
+    <figcaption><b>画面</b><span id="cue"></span></figcaption>
+  </figure>
+  <section id="speech">
+    <div class="titlebox"><div><span id="position"></span><time id="slot"></time></div><div class="clock"><small id="liveText">独立阅读</small><small id="len"></small></div></div>
+    <h1 id="topic"></h1>
+    <div id="script"></div>
+    <div class="steps"><div class="bar"><span></span></div>
+    <div class="barline"><span id="tip"></span><output id="tick"></output></div></div>
+  </section>
+ </main>
+ <div class="stepper">
+    <div class="row"><small id="carry">下一幕</small><span id="nextname"></span></div>
+    <div class="control"><button id="prev">← 上一幕</button><button id="restart">重播本幕</button><button id="next" class="primary">下一幕 →</button></div>
+ </div>
+ <nav aria-label="切换场景"></nav>
+ <details id="brief"><summary>本幕数据与方法依据</summary><p class="source" id="why"></p><div id="method"></div></details>
+ <details id="bibliography"><summary>方法参考文献与万象仓库</summary><ol id="refs"></ol></details>
+ <details id="guide"><summary>双屏使用与翻页快捷键</summary>
+   <p><b>独立阅读</b>　按左右方向键翻稿，或点击幕号定位。画面显示该幕终帧。绿色数字为建议开口时刻，按本幕开始后的秒数计算。全程 6 分 23 秒，距离 7 分钟上限还有 37 秒。</p>
+   <p><b>双屏授课</b>　将讲稿和《光伏预测.html》放在同一文件夹，用 Chrome 或 Edge 打开讲稿。点击“打开投影窗”，在扩展桌面上把新窗口移到投影屏，按 <kbd>F</kbd> 全屏。让两个窗口都保持可见。讲稿在本机显示，按键可同步切换画面。</p>
+   <p><b>手动翻页</b>　按 <kbd>→</kbd> 或空格前进，<kbd>←</kbd> 返回。每幕自动完成内部动画后停住。按 <kbd>R</kbd> 重播本幕，<kbd>D</kbd> 直达本幕结果，<kbd>Home</kbd> 回到开头。接好投影后按 <kbd>Home</kbd> 重置计时。</p>
+   <p><b>定时排练</b>　按 <kbd>Shift</kbd> + <kbd>A</kbd> 从头自动播放。按 <kbd>P</kbd> 暂停或继续，<kbd>A</kbd> 在手动和定时模式之间切换。动画静音，按口述稿现场讲解。实讲钟包含停顿，重新开始第一幕时归零。机动时间按 7 分钟减去实讲时长和余下动画时长估算。</p>
+ </details>
+</div>
+<section id="manuscript"></section>
+<script>
+'use strict';
+const notes={{NOTES}},times={{TIMES}},stills={{STILLS}},titles={{TITLES}},refs={{REFS}};
+{{APP}}
+</script>
+</body></html>
