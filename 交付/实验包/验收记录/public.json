@@ -1,0 +1,17 @@
+{
+  "checked_seven_methods_on": 405,
+  "max_diffs_pp": {
+    "SeasonalNaive": 4.600000380605707e-09,
+    "OriginalRidge": 4.200000347509558e-09,
+    "V1": 4.200000347509558e-09,
+    "V2": 4.100000339235521e-09,
+    "NoHistory": 3.900000322687447e-09,
+    "NoVolatility": 3.7000003061393727e-09,
+    "NoWithinDay": 4.700000388879744e-09
+  },
+  "checked_days": 675,
+  "max_v2_diff_pp": 0.0,
+  "checked_previous_point_predictions": 38880,
+  "max_v2_diff_MW": 5.000000413701855e-09,
+  "tolerance": 1e-07
+}

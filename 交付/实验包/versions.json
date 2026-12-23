@@ -1,0 +1,14 @@
+{
+  "upstream_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "q12_locked": "2026-12-22T14:47:57.280539+00:00",
+  "q12_snapshot": "b7ba311fee8a5989ed158eec67d61e28f3b5b195370a977afc69f42720fd83d5",
+  "q3": "v2",
+  "inputs": {
+    "Wanxiang/packages/energy-expert/dataset/PVOD/station00.csv": "d2bbc9f43c657d311df92b47b9d022679be9e47a8937dd7ab18d76e50cf47235",
+    "q3/train.csv": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a"
+  },
+  "solution": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+  "run": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+  "original": "b0d1d43c5f93d89425060781daf8e2bebc9d7556c1c18e1bd5977b2adeff6991",
+  "previous": "0995d7746907f3b7cb59d6c8b517e2d7e9886807cbf3fb2a5a5ecbcd76fa2d8c"
+}

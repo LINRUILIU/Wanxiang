@@ -1,0 +1,14 @@
+{
+  "n_ref": 97,
+  "threshold": 0.16988542426233294,
+  "worst_origin": "2019-06-06 17:30:00",
+  "q1_origin": "2019-05-13 17:30:00",
+  "NWP": [
+    "nwp_globalirrad",
+    "nwp_directirrad",
+    "nwp_temperature",
+    "nwp_humidity",
+    "nwp_windspeed"
+  ],
+  "seed": 2453712
+}

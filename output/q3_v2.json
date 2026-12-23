@@ -1,0 +1,13 @@
+{
+  "question": 3,
+  "selected": "v2",
+  "archive": "q3_v2.zip",
+  "sha256": "bd8dc2cc21af7dd16b160f4ab932e5a5a58ec482538fc20acba04306c01611a9",
+  "solution_sha256": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+  "original_run_sha256": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+  "student_training_file_in_package": false,
+  "window_days": 8,
+  "local_station_days": 12,
+  "local_result": "SeasonalNaive validation nMAE = 2.4727%\nsolution validation nMAE = 1.2357%",
+  "submitted": false
+}

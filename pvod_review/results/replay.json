@@ -1,0 +1,123 @@
+{
+  "python": "3.11.18",
+  "station_sha256": "d2bbc9f43c657d311df92b47b9d022679be9e47a8937dd7ab18d76e50cf47235",
+  "repo_commit": "065315cc5542dcdc6963332a47c5f21e691dbae8",
+  "pvod_sha256": "c915e5fe65b384014d755cdc7cd16cc39dabd1eb3606a5460c318ae9ad69eaae",
+  "requirements_sha256": "36d1c86ed6498afcf8b990a4d450787793b0b74107bd33f821c98e7e126bd752",
+  "comparisons": {
+    "q1/model_catalog.csv": {
+      "rows": 37,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "dce9fd035ead6c303cbf9212e0c0cf4dc52b5dc1a1545923662bac8eda7fa1c9"
+    },
+    "q1/plotted_test_windows.csv": {
+      "rows": 1,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "9f4d3d8a60f9d64a3d469c79dee189d50eb40940fbba6cb716bce5c9db18da57"
+    },
+    "q1/test_by_lead.csv": {
+      "rows": 96,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "383e13f53bea31576221f01841418117b09860c3b02961bd37e018ceedcf0dd5"
+    },
+    "q1/test_comparison_forecasts.csv": {
+      "rows": 12288,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "be4006448428a264eff88b3437a3138becea5feb330286967e4554bb94cfdbc9"
+    },
+    "q1/test_comparison_scores.csv": {
+      "rows": 4,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "38d2bfbbec6249672904eab35ba6ce2f523b1a173bde08d9da76f553ba2ea749"
+    },
+    "q1/test_forecasts.csv": {
+      "rows": 3072,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "54e4c6097dc979868f237d768bf1eafbb7e53911894177ffc550683614e43c2c"
+    },
+    "q1/test_scores.csv": {
+      "rows": 1,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "724a64dd483203a491670f2137f49aaf9bc390159e6c2dbaf43c9a0774d9ab87"
+    },
+    "q1/validation_AutoRidge.csv": {
+      "rows": 3072,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "f72c6b1c48b37a1c44ddd24fd6e925709111fdb7438d7d776a27d64557a5cb56"
+    },
+    "q1/validation_SeasonalNaive.csv": {
+      "rows": 3072,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "32157bdab3b112e7c46158d8ebc0d1724703ced350fbc548fdccd86f1d3c8f89"
+    },
+    "q1/validation_scores.csv": {
+      "rows": 2,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "59c2f01ad174d3a8ae27961e233e8478f4f956c0440ed9c127aada5b235b3048"
+    },
+    "q1/window.csv": {
+      "rows": 96,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "9ffa8a121b5c60ce9361ddcd17c99fb748c85c26b125688f127a474de012ad5d"
+    },
+    "q2/case.csv": {
+      "rows": 96,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "94f4a1b7c02acaa4422ebe05a2bc9bf492982de27c91c5407214f0a5c775b509"
+    },
+    "q2/scenarios.csv": {
+      "rows": 8,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "720cd4557ee80a2345c637aa298a6f24e452f255ee78ea39087b73892ae5ab6b"
+    },
+    "q2/scores.csv": {
+      "rows": 8,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "29c3d374a574b91b93f484a9de687dc02658c7567d86bd9a7c731435e46f66e0"
+    },
+    "q2/test.csv": {
+      "rows": 3072,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "75f805534f92d826955d81094751ff202094e73a076ad82d2a25695bba0786e7"
+    },
+    "q2/train_disagreement.csv": {
+      "rows": 97,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "8f98207d9f16684216eac989069aa9cabd37a44a6996753b76c58f951f238166"
+    },
+    "q2/validation.csv": {
+      "rows": 3072,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "a648d9eb45a792b5956de48cfcbb0ff9d8e6a65557a1ffb25ba30e4fcb249ee7"
+    },
+    "q2/windows.csv": {
+      "rows": 32,
+      "same_bytes": true,
+      "max_abs_diff": 0.0,
+      "sha256": "87f5da77b68bc812d0cb7727ef6b95fe0ea0482b7998bc6f151aba96e294c3e0"
+    }
+  },
+  "trials": {
+    "0": "0.2238749544227492",
+    "1": "inf",
+    "2": "0.21366987683227473"
+  },
+  "json_equal_ignoring_memory_addresses": true
+}

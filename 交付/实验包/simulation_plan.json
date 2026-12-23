@@ -1,0 +1,35 @@
+{
+  "version": "V2 frozen 8cb3f933",
+  "training_days": 365,
+  "year": 2026,
+  "sequences_per_calendar": 64,
+  "station_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "days_per_case": 8,
+  "calendar_seeds": {
+    "first96": 245371200,
+    "monthly": 245371264
+  },
+  "calendar_definition": {
+    "first96": "12 non-overlapping 8-day blocks starting Jan 1, ending Apr 6",
+    "monthly": "Days 1 to 8 of each month, January to December"
+  },
+  "generator": "Fixed research/structured.py Coupled (Markov). Fit on public train only. No borrowing any future data, no tuning on outputs.",
+  "hmm_seeds": [
+    17,
+    47,
+    89,
+    131
+  ],
+  "methods": [
+    "SeasonalNaive",
+    "OriginalRidge",
+    "V1",
+    "V2"
+  ],
+  "metric": "nMAE in percent, including nighttime. Average sites equally per 36-case batch. Quantiles across 64 batches, never pool the two calendar designs.",
+  "freeze_model_and_plan": true
+}

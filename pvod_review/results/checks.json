@@ -1,0 +1,26 @@
+{
+  "thresholds": {
+    "D": 0.16988542426233294,
+    "A": 0.1583510680223851,
+    "E": 0.13264960057388095
+  },
+  "ref_windows": 97,
+  "matched_start": 672,
+  "positive_ghi_median": 265.0,
+  "validation": {
+    "previous_weight": 0.5129337925575181,
+    "older_weight": 0.4870662074424818,
+    "max_abs_diff": 3.552713678800501e-15,
+    "direct4_all_zero": 32,
+    "origins": 32,
+    "fit_n": 9481
+  },
+  "test": {
+    "previous_weight": 0.5137035747638872,
+    "older_weight": 0.4862964252361128,
+    "max_abs_diff": 3.9968028886505635e-15,
+    "direct4_all_zero": 32,
+    "origins": 32,
+    "fit_n": 12641
+  }
+}
