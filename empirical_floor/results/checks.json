@@ -1,0 +1,13 @@
+{
+  "raw_only_identical": [
+    "duplicates.json",
+    "data_only.csv",
+    "data_only_groups.csv",
+    "raw_oracle_days.csv",
+    "raw_scale_floor.csv"
+  ],
+  "student_csv_sha256": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a",
+  "weighted_median_cases_raw": 1074,
+  "weighted_median_cases_v2": 675,
+  "independent_group_checks": 12
+}

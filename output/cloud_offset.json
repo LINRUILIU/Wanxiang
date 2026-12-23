@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "511b8721120379daf98e0c59efc0fab65faac14adcfae0986ac4504090e70b58",
+  "entries": 64,
+  "bytes": 1408175,
+  "numerics_replayed": 38,
+  "v2_snapshot": "b2371eb1c39aeaf715327601e945953e9b0a4733f6db6c260e133dcd9b1d169d",
+  "v3_snapshot": "a3baf04999976cc4286754d2654d11d2d7a0471d9dcfb118d39424341a6802d3",
+  "validation_sha256": "a85bcf01f1164b543e6d3fa5a4224441b36db036c1c40a3710ffa840146463e2",
+  "replay_sha256": "de494c666c5b7b1c9c4ef34188376ad010ce31366899fd11fee2b5a16e6ce2b9"
+}

@@ -1,0 +1,9 @@
+﻿model,training,rho_actual,rho_extra
+pooled_general,pooled,-0.00707181194739,-0.00733111983397
+pooled_general,cloud_only,-0.0218428741546,-0.0644770661906
+shared_general,pooled,-0.00845666648958,-0.00582474805636
+shared_general,cloud_only,-0.00585561222109,-0.0688317344955
+pooled_additive,pooled,-0.0100897057939,-0.00427729288671
+pooled_additive,cloud_only,-0.0560298252281,-0.0511024313972
+smooth_general,pooled,-0.01103290795,-0.00802347656979
+smooth_general,cloud_only,-0.0391139744834,-0.0601341953256

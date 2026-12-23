@@ -1,0 +1,27 @@
+{
+  "reps": 4096,
+  "stations": 3,
+  "cuts": [
+    77,
+    109,
+    141,
+    173,
+    205,
+    237,
+    269,
+    301,
+    333
+  ],
+  "dates": 225,
+  "station_days": 675,
+  "points": 64800,
+  "scenarios": 8,
+  "outputs": {
+    "medians.npy": "36ad47d1c9c52914f3fc48948db4c103c19f58e3db6c5f64fec367b4fba79809",
+    "paired_days.csv": "1ad72ee96a26e0ee512634292d1ebd0aa63d1eccc4a38bec3ae71805e275fef3",
+    "parameters.json": "89d4b3c15b39189e312fbc3831b3c36711d415445d3e1cdf2c8c87ce10e07712",
+    "simulations.csv": "63f6ba3b582b89ccaa64347f6396912d4d26daf61423a5ff422c71660d761a29",
+    "sources.json": "43438878e03994e1df14b27f0eb397ff9a97911114e74adee184e5c757014982",
+    "summary.csv": "e08f0f5888e64f47ae4fd5bf7726a1efab0d575547e7b7b17d99f5665bbaffa3"
+  }
+}

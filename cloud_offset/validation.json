@@ -1,0 +1,36 @@
+{
+  "archives": {
+    "v2": "b2371eb1c39aeaf715327601e945953e9b0a4733f6db6c260e133dcd9b1d169d",
+    "v3": "a3baf04999976cc4286754d2654d11d2d7a0471d9dcfb118d39424341a6802d3",
+    "v2_files": 146,
+    "v3_files": 66,
+    "train": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a",
+    "source": {
+      "support": "25bdcdd8b0ae2ed3991bc3d299bf4215fdabfd55c2fdc23ff0dec73af6af7823",
+      "process_parameters": "0b83b99acecce838f3d1f8b76097c679397e2d5b6ecc045aa460467edc6e4148",
+      "observed_states": "fc61f3fd2b92729b24f9be8a59402f6e8da2465dbcb68d79d9ad0c2334af9977"
+    }
+  },
+  "observations": {
+    "forecast_days": 675,
+    "forecast_dates": 225,
+    "cloud_days": 231,
+    "cloud_early": 118,
+    "cloud_late": 113,
+    "nwp_only_extra": 1
+  },
+  "numerical": {
+    "cloud_descriptive": 375,
+    "cloud_later": 153,
+    "gradient_max_scaled_error": 1.284985669949748e-07,
+    "likelihood_abs_error": 6.934897101018578e-12,
+    "covariance_max_error": 4.4408920985e-16,
+    "simulation_replicates": 48
+  },
+  "power": {
+    "scenarios": 4,
+    "power_level_cases": 231,
+    "filter_direction_hits": 130
+  },
+  "byte_identical": 38
+}

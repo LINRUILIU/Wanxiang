@@ -1,0 +1,8 @@
+{
+  "complete_days": 1074,
+  "distinct_forecasts": 1074,
+  "distinct_full_series": 1074,
+  "input_coordinates_without_metadata": 3552,
+  "station_days_within_rolling": 675,
+  "train_sha256": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a"
+}
