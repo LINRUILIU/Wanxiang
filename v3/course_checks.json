@@ -1,0 +1,23 @@
+{
+  "driver": [
+    "SeasonalNaive validation nMAE = 2.4727%",
+    "solution validation nMAE = 1.2303%"
+  ],
+  "default_repeat": true,
+  "raw_score": 1.2303070979995834,
+  "driver_sha256": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+  "zip_sha256": "e2ba3fa9ab475042d2c05746950ac084bf29e2a4cb2ab04e25d14eac0cbac828",
+  "synthetic_cases": 36,
+  "synthetic_points": 3456,
+  "night_zero": true,
+  "capacity_bounds": true,
+  "forecast_fallback": true,
+  "reversed_order": true,
+  "model_unchanged": true,
+  "identical_repeats": true,
+  "mock_inputs": [
+    "history.csv",
+    "forecast.csv"
+  ],
+  "mock_prediction_sha256": "1dcfc29b292da63373449606ad554a5a9fa3c1671366f36b16ac7af36f2ff5ab"
+}

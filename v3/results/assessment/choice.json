@@ -1,0 +1,17 @@
+{
+  "primary_stage": "new",
+  "selected": "v2",
+  "support": {
+    "positive_mean": true,
+    "majority_positive": true,
+    "without_best_day": false,
+    "without_any_one_cut": false,
+    "lower_positive": false
+  },
+  "tail": {
+    "es95": true,
+    "p95": true,
+    "clean_es95": true
+  },
+  "tail_direction": true
+}

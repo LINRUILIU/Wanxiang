@@ -1,0 +1,9 @@
+{
+  "development_days": 205,
+  "warmup": 45,
+  "periods": [
+    80,
+    80
+  ],
+  "eligible": false
+}

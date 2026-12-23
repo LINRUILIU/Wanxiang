@@ -1,0 +1,20 @@
+{
+  "frozen_utc": "2026-12-22T09:48:58.044392+00:00",
+  "freeze_hash": "145a43fd3788d7986acf1557324b1b798cf263ac6890946cda5294a641a92b99",
+  "forecasts_utc": "2026-12-22T09:49:10.204697+00:00",
+  "traces_sha256": "d51d050d45e0f0c3c255b6bf5099f1d6382640b2a91f58b3c881a32f6eef7657",
+  "points": 64800,
+  "forecast_unit": "fraction of site capacity",
+  "arrays": [
+    "v2",
+    "v3",
+    "g2",
+    "g3",
+    "t2",
+    "t3",
+    "env",
+    "chosen",
+    "q",
+    "keys"
+  ]
+}

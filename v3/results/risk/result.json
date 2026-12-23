@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-12-22T09:53:15.894208+00:00",
+  "sha256": {
+    "batches.csv": "9e8a72660563c338e25efcf2aa594c2417f242fd10f85f0ed10ca2aa2e753bbd",
+    "batches_summary.csv": "5eb084b4554779e6e09217021bdc1ede74ca74aad1ab7da8b5bac14aefc18357",
+    "days.csv": "960bda312b53ff59b05cfb911d9776d7b98f79674db91f8de3e907c05a565d9a",
+    "design.json": "2164f1a9b0ddb70f47d33e69bc1d20c3ba7f831080ac3c68077779df70316f92",
+    "events.csv": "784c1066818179b56c583fcf7a93c3a585a7b6501df7bb3fab77ea97c7dcf3d0"
+  }
+}

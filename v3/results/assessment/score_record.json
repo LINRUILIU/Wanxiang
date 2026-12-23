@@ -1,0 +1,15 @@
+{
+  "scored_utc": "2026-12-22T09:49:15.771045+00:00",
+  "sha256": {
+    "by_cut.csv": "290f815ecc7626521c1b79735a2766bcf0486082bf0157dd9c8e55a25b0956ac",
+    "by_group.csv": "8056caa786bb64515da5c3f30b43d9c6b647e0d7a0315b11a6d6a74a92abfce8",
+    "choice.json": "f62eb583c3554abb8bffa08e9d3a85fa3a27e8be54fefeb1ef26aac68a05d345",
+    "days.csv": "ee455d621e3e7a195aee77655f8da5f85a760a192b38f8d493182fffc7a2ec9e",
+    "forecast_record.json": "99ade22558285a9c23a2dcde67b3f538d72e11589ac9f5905214e38f989f279e",
+    "forecasts.npz": "d51d050d45e0f0c3c255b6bf5099f1d6382640b2a91f58b3c881a32f6eef7657",
+    "interface_all.csv": "590118b20f0a1b5a6031874f6003c7b307296a81a60e63209a02919b779847ce",
+    "primary.csv": "1e8b58e22b91da98d9b72f5323f8e9fc597b01a20f6ef8dcd9071abbbaa0d826",
+    "sensitivity.csv": "c9fcef0a676231509c4794abeee0c543733813703ec4153851d5406e7e3203a8",
+    "tails.csv": "a1f05e297edea26ca19ae99ccaf86ed42d57fb4d8d126558521e572a160c9d12"
+  }
+}
