@@ -1,35 +1,18 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-build/
-dist/
-.eggs/
+# Local input, dependency and render directories
 .venv/
-venv/
-
-# Tooling
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-coverage.xml
-htmlcov/
-
-# Notebooks / editors
-.ipynb_checkpoints/
-.idea/
-.vscode/
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Project outputs (umbrella level; packages/ keep their own rules)
-outputs/
-work_dirs/
-runs/
-asset_store/candidate/*
-asset_store/objects/*
-asset_store/trials/*
+__pycache__/
+*.pyc
+.env
+*.log
+*.zip
+research/.dl/
+research/.deps/
+research/synthetic/
+Wanxiang_PV_Student/train.csv
+**/q3/train.csv
+**/PVOD/station00.csv
+演示工作区_第二版/art/live/
+演示工作区_第二版/pack/
+演示工作区_第二版/qa/
+演示工作区_第二版/frames/
+演示工作区_第二版/lib/

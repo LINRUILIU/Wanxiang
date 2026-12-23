@@ -1,0 +1,3 @@
+[submodule "Wanxiang"]
+	path = Wanxiang
+	url = https://github.com/SLAI-wanxiang-automl/Wanxiang.git
