@@ -1,0 +1,78 @@
+{
+  "frozen_utc": "2026-12-21T17:12:24.482263+00:00",
+  "primary": "Main",
+  "algorithm": "3-state measured GHI + temperature HMM, learned NWP proxy limits, 7-day forward filtering, hard MAP choice, smoothed LAD per state, per-site physical response",
+  "baseline": "v1",
+  "references": [
+    "Yesterday",
+    "OriginalRidge",
+    "v1",
+    "SARIMAX96",
+    "Kalman",
+    "LightGBM_h1",
+    "LGB1_cloud_sd",
+    "CloudTree_markov_mix",
+    "Specialist_HMM",
+    "Specialist_residual"
+  ],
+  "controls": [
+    "MixtureMedian",
+    "NoHistory",
+    "YesterdayState",
+    "NoVolatility",
+    "NoWithinDay",
+    "NoDailyLevel",
+    "Main_K4"
+  ],
+  "train_days": [
+    205,
+    237,
+    269,
+    301,
+    333
+  ],
+  "offsets": {
+    "v1": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "reserve": [
+      11,
+      19,
+      27
+    ]
+  },
+  "split": "v1 extra 48; v1 default 12; reserved 45. Report separately. No selection on these.",
+  "statistic": "mean station nMAE in %, Main minus v1 in percentage points",
+  "bootstrap": "10k paired resamples, seed 20261222. Dev: circular blocks of 7 forecast dates per fold. Review: whole training-prefix clusters. Default only: resample four dates. Keep sites together.",
+  "dev_nmae": 2.7906075205,
+  "dev_max_abs_diff": 5.3734794390000005e-14,
+  "sha256": {
+    "research/common.py": "b66d74f83226384b4ec81444307a39ab53ad1086de2dd5e5e91beeeb3d1dde49",
+    "research/analog.py": "1dde8a8eaf14ff02c7964dadb3ca50a53ee644831ab77ee303050eb3860a6e4c",
+    "research/sky.py": "e661b05084e6c9bc1d16d7661de6640198f57d9f79a67fbfb7a0875ab4621038",
+    "research/mixture.py": "0b9bc9097938d16667a5119e82d402eaffce98ccb599540600cdb52e6675fd14",
+    "research/design.py": "f4feb2e17d2c1ee704b7c217f9e3c31b97b36d80c9a06a45b5b778c86776276a",
+    "research/experiment.py": "77ca5b754c328dc91345e815f9fff2fef9f7065b8c5d930779d37d28a97ab68e",
+    "research/traditional.py": "3621b722025bbb232eece3da79b3ea15030f570cd180828e11270de20de3a2e4",
+    "research/time_models.py": "35650910befc3efc500e287592872fa1bce4ce009fedb340f3f46802f5818836",
+    "research/states.py": "b4502b142e372f0a5021994c33b6ff287252fb6f4d0a1974821fe3fa3860f075",
+    "research/simulate.py": "409d262836a87792825313dc1a026608692012ce91ddc81d15e57d312358a5e3",
+    "research/structured.py": "fb1c5f74dd73fb9590dd29e20b623b9b71fddbaf855e05f863c77895f93185e4",
+    "research/coupled_tests.py": "11928ae630b70c1d2377514b45061108edc628ee38c8137397195c85e2f2d664",
+    "research/mixture_tests.py": "bfddd72250616f66507df1357e90581d73fac2304dca6a076fea3dbc6b1e73da",
+    "research/finalists.py": "22a1ca366cd891fe936e2ccc8a6b7ef5076ed9b21f648f11199c8cb3ba127c80",
+    "research/precheck.py": "a865b4eb94dea673e21c64fa7d9836d7b6ef6bfe839349f4fe3948cbef4db2cb",
+    "research/review.py": "2dee6c8d9ebb414e27006ac4dbf1a577cc91117fcd1ac620c2a6e2a2b62c4092",
+    "research/candidate_v2/solution.py": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+    "research/candidate_v2/run.py": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+    "research/candidate_v2/requirements.txt": "dcc6c13a5ec7145c8632fdcbd3940b6f016f6e88364bf63fb3835f8abab399e7",
+    "Wanxiang_PV_Student/train.csv": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a",
+    "Wanxiang_PV_Student/solution.py": "0995d7746907f3b7cb59d6c8b517e2d7e9886807cbf3fb2a5a5ecbcd76fa2d8c",
+    "Wanxiang_PV_Student/run.py": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+    "Wanxiang_PV_Student/original_ridge.py": "b0d1d43c5f93d89425060781daf8e2bebc9d7556c1c18e1bd5977b2adeff6991",
+    "output/baseline_v1.zip": "69a75837312b6886e50d6750042432e77d2d2a2ca90ca98598fdd160e0013313"
+  }
+}

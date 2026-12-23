@@ -1,0 +1,22 @@
+# Full experiment dependencies. The standalone candidate has its own two-line list.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.5.2
+threadpoolctl==3.6.0
+statsmodels==0.14.5
+patsy==1.0.2
+hmmlearn==0.3.3
+xgboost==3.2.0
+lightgbm==4.6.0
+torch==2.9.1+cpu
+filelock==3.20.3
+fsspec==2025.9.0
+typing_extensions==4.15.0
+sympy==1.14.0
+mpmath==1.3.0
+networkx==3.5
+Jinja2==3.1.6
+MarkupSafe==3.0.3

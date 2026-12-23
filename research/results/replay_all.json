@@ -1,0 +1,30 @@
+{
+  "full": true,
+  "comparison_rows": {
+    "development_cases": 300,
+    "order": 300,
+    "order_extra": 120,
+    "year_order": 12,
+    "review_v1": 1080,
+    "review_reserve": 810,
+    "nwp_coefficients": 5,
+    "paired_cases": 405,
+    "primary": 4,
+    "scoreboard": 18,
+    "coupled_365": 10,
+    "coupled_205": 10,
+    "year_transitions": 12,
+    "forecast_diagnostic_dev": 300,
+    "points_v1": 5760,
+    "points_reserve": 4320,
+    "points_dev": 28800,
+    "standalone_dev_checks": 4
+  },
+  "synthetic_files": 12,
+  "course": [
+    "SeasonalNaive validation nMAE = 2.4727%",
+    "solution validation nMAE = 1.2357%"
+  ],
+  "solution_sha256": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+  "seconds": 195.1
+}

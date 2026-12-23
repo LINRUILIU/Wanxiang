@@ -1,0 +1,13 @@
+{
+  "full": false,
+  "comparison_rows": {
+    "standalone_dev_checks": 4
+  },
+  "synthetic_files": 0,
+  "course": [
+    "SeasonalNaive validation nMAE = 2.4727%",
+    "solution validation nMAE = 1.2357%"
+  ],
+  "solution_sha256": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+  "seconds": 11.7
+}

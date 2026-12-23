@@ -1,0 +1,15 @@
+{
+  "snapshot_sha256": "b2371eb1c39aeaf715327601e945953e9b0a4733f6db6c260e133dcd9b1d169d",
+  "model_sha256": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+  "entries": 146,
+  "algorithm": "Main",
+  "prereview_freeze_utc": "2026-12-21T17:12:24.482263+00:00",
+  "file_sha256": {
+    "research/freeze.json": "0585f161b0be70846f807e199ebdbad0e2495d4e07dc4602898a66bc1d09f957",
+    "research/candidate_v2/solution.py": "8cb3f933c81a267c6c999464577a460c9973fd506e680850fa78fa07024f1d1a",
+    "research/candidate_v2.zip": "bd8dc2cc21af7dd16b160f4ab932e5a5a58ec482538fc20acba04306c01611a9",
+    "Wanxiang_PV_Student/train.csv": "31688eb558c9122e65b9626cdd1c464d13d767d589b6823dc4428dcb6df8b30a",
+    "research/results/primary.csv": "502dab3f5743726af9e6121a8e35a7c599b9ffa449a63b238d3d7adb427bbafd"
+  },
+  "sealed_utc": "2026-12-22T08:42:11.817108+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "driver": [
+    "SeasonalNaive validation nMAE = 2.4727%",
+    "solution validation nMAE = 1.2357%"
+  ],
+  "fixed_run_sha256": "707fcc7cef9b00340715a107bdee42982b26ab0ae95f6ff0ac5e788cb762108d",
+  "default_repeat": true,
+  "synthetic_cases": 36,
+  "synthetic_rows": 3456,
+  "cases_repeat": true,
+  "synthetic_test_purpose": "Interface only. No accuracy claim.",
+  "prediction_sha256": "967a46e479dac34238996cd203771e3d7d4b6330c954ffc9ad03db77be173d7c",
+  "zip_sha256": "bd8dc2cc21af7dd16b160f4ab932e5a5a58ec482538fc20acba04306c01611a9"
+}
